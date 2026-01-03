@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Use | QuickCom Darkstores - QcD</title>
+    <meta name="description"
+        content="Complete guide on how to use QuickCom Darkstores (QcD) - the interactive map for exploring quick commerce coverage in India.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Favicon -->
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏪</text></svg>">
+
+    <style>
+        :root {
+            --bg-primary: #0f1419;
+            --bg-secondary: #192734;
+            --bg-card: #22303c;
+            --text-primary: #ffffff;
+            --text-secondary: #8899a6;
+            --accent: #1d9bf0;
+            --accent-hover: #1a8cd8;
+            --border: #38444d;
+            --zepto: #6E44FF;
+            --blinkit: #F7D046;
+            --instamart: #0FB9B1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-content {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .nav-brand h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .nav-brand .tag {
+            background: var(--accent);
+            color: white;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .nav-links a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+
+        .nav-links a:hover {
+            background: rgba(29, 155, 240, 0.1);
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            margin-bottom: 4rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--bg-secondary), var(--bg-card));
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, var(--zepto), var(--blinkit), var(--instamart));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            color: var(--text-secondary);
+            font-size: 1.15rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Section Styles */
+        section {
+            margin-bottom: 3rem;
+        }
+
+        h2 {
+            font-size: 1.75rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        h2 .emoji {
+            font-size: 1.5rem;
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            margin: 1.5rem 0 0.75rem;
+            color: var(--accent);
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+        }
+
+        /* Feature Cards */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent);
+        }
+
+        .feature-card h4 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        .feature-card p {
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        /* Info Box */
+        .info-box {
+            background: rgba(29, 155, 240, 0.1);
+            border-left: 4px solid var(--accent);
+            padding: 1rem 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1.5rem 0;
+        }
+
+        .info-box.warning {
+            background: rgba(255, 193, 7, 0.1);
+            border-left-color: #ffc107;
+        }
+
+        /* Brand Colors */
+        .platform-list {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 1rem 0;
+        }
+
+        .platform-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+
+        .platform-badge.zepto {
+            background: rgba(110, 68, 255, 0.2);
+            color: var(--zepto);
+        }
+
+        .platform-badge.blinkit {
+            background: rgba(247, 208, 70, 0.2);
+            color: var(--blinkit);
+        }
+
+        .platform-badge.instamart {
+            background: rgba(15, 185, 177, 0.2);
+            color: var(--instamart);
+        }
+
+        /* Step List */
+        .steps {
+            counter-reset: step;
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .steps li {
+            counter-increment: step;
+            position: relative;
+            padding-left: 3rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .steps li::before {
+            content: counter(step);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 2rem;
+            height: 2rem;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Data Sources */
+        .source-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .source-card a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .source-card a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid var(--border);
+            margin-top: 4rem;
+        }
+
+        .footer a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .hero h1 {
+                font-size: 1.75rem;
+            }
+
+            .container {
+                padding: 2rem 1rem;
+            }
+
+            h2 {
+                font-size: 1.4rem;
+            }
+        }
+
+        /* Keyboard Shortcut Badge */
+        kbd {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 0.2rem 0.5rem;
+            font-family: monospace;
+            font-size: 0.85rem;
+        }
+
+        /* Embedded Tweet/Reddit placeholder styles */
+        .embed-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-content">
+            <a href="index.html" class="nav-brand">
+                <span>🏪</span>
+                <h1>QuickCom Darkstores</h1>
+                <span class="tag">QcD</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html">← Back to Map</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Hero -->
+        <div class="hero">
+            <h1>How to Use This Site</h1>
+            <p>A comprehensive guide to exploring quick commerce dark store locations across India using our interactive
+                mapping tool.</p>
+        </div>
+
+        <!-- What is QcD -->
+        <section id="what-is-qcd">
+            <h2><span class="emoji">🏪</span> What is QuickCom Darkstores (QcD)?</h2>
+
+            <p><strong>QcD</strong> is an interactive geospatial visualization tool that maps the physical locations of
+                <strong>dark stores</strong> operated by India's leading quick commerce platforms:
+                <strong>Zepto</strong>, <strong>Blinkit</strong>, and <strong>Swiggy Instamart</strong>.</p>
+
+            <h3>What are Dark Stores?</h3>
+            <p>Dark stores (also called "micro-fulfillment centers" or "cloud warehouses") are small,
+                strategically-located warehouses that <em>do not serve walk-in customers</em>. Instead, they exist
+                purely to enable ultra-fast delivery—typically within 10-30 minutes—by positioning inventory as close to
+                customers as possible.</p>
+
+            <p>Unlike traditional retail stores, dark stores are optimized for <em>picking efficiency</em> rather than
+                browsing experience. Staff receive orders electronically and fulfill them rapidly from organized
+                shelving systems.</p>
+
+            <div class="platform-list">
+                <span class="platform-badge zepto">💜 Zepto</span>
+                <span class="platform-badge blinkit">💛 Blinkit</span>
+                <span class="platform-badge instamart">💚 Instamart</span>
+            </div>
+        </section>
+
+        <!-- Features Guide -->
+        <section id="features">
+            <h2><span class="emoji">⚡</span> Features Guide</h2>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>🏙️ City Selection</h4>
+                    <p>Use the dropdown to filter stores by city. Type to search through available cities. The map
+                        automatically centers and zooms to your selected city.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h4>🎨 Platform Filters</h4>
+                    <p>Toggle visibility for each platform. <kbd>Shift+Click</kbd> on a platform to <em>isolate</em> it
+                        (hide all others).</p>
+                </div>
+
+                <div class="feature-card">
+                    <h4>🔥 Heatmap View</h4>
+                    <p>Visualizes store density as a thermal gradient. Warmer colors (orange/red) indicate higher
+                        concentration of dark stores.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h4>⭕ Polygon View</h4>
+                    <p>Shows individual coverage circles around each store. Useful for understanding which areas fall
+                        within delivery range.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h4>🚶 Travel Modes</h4>
+                    <p><strong>10m Walk</strong>: ~800m radius (walking distance). <strong>10m Delivery</strong>: ~2.5km
+                        radius (bike/scooter delivery range).</p>
+                </div>
+
+                <div class="feature-card">
+                    <h4>📏 Measure Tool</h4>
+                    <p>Click two points on the map to measure the straight-line distance between them. Press
+                        <kbd>Esc</kbd> to cancel.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h4>📍 Find Nearest</h4>
+                    <p>Locates and zooms to the closest visible store from the current map center. Useful for finding
+                        the nearest dark store to any location.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h4>🌙 Dark Mode</h4>
+                    <p>Toggle between light and dark map themes for comfortable viewing in any lighting condition.</p>
+                </div>
+            </div>
+
+            <h3>🧪 Advanced / Research Mode</h3>
+            <p>Expand the "Advanced Options" section in the sidebar to access analytical features:</p>
+
+            <ul class="steps">
+                <li><strong>Local Rival Count</strong>: Colors each store marker based on how many competitors are
+                    nearby. Green = no rivals (monopoly), Yellow = some competition, Red = high density area.</li>
+                <li><strong>Overlap Highlight</strong>: Uses blend modes to visually emphasize areas where multiple
+                    store coverages overlap.</li>
+                <li><strong>Gap Analysis</strong>: Enables Voronoi tessellation to identify underserved areas (potential
+                    expansion opportunities). Purple dashed zones indicate "gaps" in coverage.</li>
+                <li><strong>Overlap Density</strong>: Draws pink lines connecting same-brand stores that are too close
+                    together (potential cannibalization).</li>
+            </ul>
+
+            <div class="info-box warning">
+                <strong>⚠️ Disclaimer</strong>: Research Mode insights are geometry-based simulations derived from
+                publicly available data. They should <em>not</em> be considered financial or business advice. Always
+                conduct proper due diligence.
+            </div>
+        </section>
+
+        <!-- Quick Navigation -->
+        <section id="quick-nav">
+            <h2><span class="emoji">🗺️</span> Quick Area Navigation</h2>
+            <p>For major cities, you'll see "Area Pills" appearing above the map. These are pre-defined quick navigation
+                buttons that instantly zoom to popular neighborhoods:</p>
+            <ul class="steps">
+                <li><strong>Bangalore</strong>: Koramangala, Indiranagar, HSR Layout, Whitefield, Jayanagar, Electronic
+                    City</li>
+                <li><strong>Delhi</strong>: Connaught Place, Dwarka, Noida, Gurgaon, Saket</li>
+                <li><strong>Mumbai</strong>: Andheri, Bandra, Powai, Lower Parel, Malad</li>
+            </ul>
+            <p>Click any pill to fly directly to that area with an optimal zoom level.</p>
+        </section>
+
+        <!-- Data Sources -->
+        <section id="data-sources">
+            <h2><span class="emoji">📊</span> Data Sources & Inspiration</h2>
+
+            <p>This project would not have been possible without the generous data sharing from the community. We are
+                deeply grateful to the following contributors:</p>
+
+            <div class="source-card">
+                <h4>🐦 Twitter / X Post by @anupbhat30</h4>
+                <p>The original inspiration and significant portion of dark store location data came from this
+                    insightful post.</p>
+                <p><a href="https://x.com/anupbhat30/status/2007092239181443490" target="_blank" rel="noopener">View
+                        Original Tweet →</a></p>
+            </div>
+
+            <div class="source-card">
+                <h4>🔴 Reddit - r/StartUpIndia Community</h4>
+                <p>Additional data points and community discussions that helped validate and expand the dataset.</p>
+                <p><a href="https://www.reddit.com/r/StartUpIndia/comments/1n5czu6/weekly_startups_promotion_thread_01_september_2025/"
+                        target="_blank" rel="noopener">View Reddit Thread →</a></p>
+            </div>
+
+            <div class="info-box">
+                <strong>Data Accuracy</strong>: Store locations are based on publicly shared information and may not
+                reflect real-time operational status. Dark stores open and close frequently as companies optimize their
+                networks.
+            </div>
+        </section>
+
+        <!-- How to Get Started -->
+        <section id="getting-started">
+            <h2><span class="emoji">🚀</span> Getting Started</h2>
+
+            <ol class="steps">
+                <li><strong>Select a City</strong>: Use the dropdown in the sidebar to choose from available cities like
+                    Bangalore, Delhi, Mumbai, Pune, Hyderabad, or Chennai.</li>
+                <li><strong>Explore the Map</strong>: Pan and zoom using your mouse or trackpad. Click on store markers
+                    to see details and get directions.</li>
+                <li><strong>Filter Platforms</strong>: Toggle specific platforms on/off to focus on competitors of
+                    interest.</li>
+                <li><strong>Switch Views</strong>: Try Heatmap for density overview, Polygon for coverage analysis.</li>
+                <li><strong>Use Tools</strong>: Measure distances between points or find the nearest store to any
+                    location.</li>
+                <li><strong>Go Advanced</strong>: Enable Research Mode for competitive analysis features.</li>
+            </ol>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq">
+            <h2><span class="emoji">❓</span> Frequently Asked Questions</h2>
+
+            <h3>Can I contribute data?</h3>
+            <p>Yes! If you have information about dark store locations, please reach out via Twitter. Community
+                contributions help keep this resource accurate.</p>
+
+            <h3>Is this affiliated with Zepto, Blinkit, or Instamart?</h3>
+            <p>No. This is an independent, community-driven project created for educational and research purposes. We
+                are not affiliated with any of the platforms shown.</p>
+
+            <h3>How often is the data updated?</h3>
+            <p>The data is updated periodically based on community contributions and manual verification. Some locations
+                may be outdated as companies frequently open and close dark stores.</p>
+
+            <h3>Can I use this for commercial purposes?</h3>
+            <p>The visualization tool is open source. However, the underlying data should be used responsibly and with
+                appropriate attribution to original sources.</p>
+        </section>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>Made with ❤️ by <a href="https://x.com/__Sithlord__" target="_blank" rel="noopener">@Indocurry</a></p>
+            <p style="margin-top: 0.5rem; color: var(--text-secondary);">
+                <a href="index.html">← Back to Map</a>
+            </p>
+        </div>
+    </div>
+</body>
+
+</html>

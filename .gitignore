@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# API Keys & Secrets - NEVER COMMIT
+config.js
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*

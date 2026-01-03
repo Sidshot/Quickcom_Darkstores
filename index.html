@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickCom Darkstores - QcD | Quick Commerce Coverage Mapping</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="Explore and analyze dark store locations of Zepto, Blinkit, and Instamart across major Indian cities. Visualize coverage areas, identify gaps, and understand quick commerce reach.">
+    <meta name="keywords"
+        content="dark store, quick commerce, zepto, blinkit, instamart, coverage map, india, delivery">
+    <meta name="author" content="Indocurry">
+
+    <!-- Open Graph / Social -->
+    <meta property="og:title" content="QuickCom Darkstores - QcD">
+    <meta property="og:description"
+        content="Interactive map visualization of quick commerce dark store locations in India">
+    <meta property="og:type" content="website">
+
+    <!-- Favicon (optional - uses emoji) -->
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏪</text></svg>">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+    <!-- Leaflet MarkerCluster CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.Default.css" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body>
+
+    <div id="sidebar">
+        <!-- Header -->
+        <div class="sidebar-header">
+            <div class="header-brand">
+                <h1>QuickCom Darkstores</h1>
+                <span class="brand-tag">QcD</span>
+            </div>
+            <p class="subtitle">Explore the reach of Zepto, Blinkit, and Instamart dark stores in Indian cities.</p>
+            <div class="header-actions">
+                <a href="guide.html" class="help-link" title="Learn how to use this site">
+                    <span class="help-icon">❓</span> How to Use
+                </a>
+                <button id="theme-toggle" class="theme-btn" title="Toggle Dark/Light Mode">Dark</button>
+                <button id="mobile-toggle" aria-label="Toggle Sidebar">×</button>
+            </div>
+        </div>
+
+
+        <!-- City Selection -->
+        <div class="control-section">
+            <label class="section-label">SELECT CITY</label>
+            <div class="custom-select" id="city-dropdown" title="Click to filter stores by a specific city">
+                <div class="select-trigger" id="select-trigger">
+                    <span>Select City...</span>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="options-container hidden" id="options-container">
+                    <input type="text" class="search-box" id="city-search" placeholder="Search cities..."
+                        autocomplete="off" title="Type to search for a city">
+                    <div class="options-list" id="city-options">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Travel Mode -->
+        <div class="control-section">
+            <label class="section-label">TRAVEL MODE</label>
+            <div class="toggle-tabs" id="travel-mode-tabs">
+                <button class="tab-btn active" data-mode="walk" data-radius="0.8">10m Walk</button>
+                <button class="tab-btn" data-mode="delivery" data-radius="2.5">10m Delivery</button>
+            </div>
+        </div>
+
+        <!-- Platforms -->
+        <div class="control-section">
+            <label class="section-label">PLATFORMS</label>
+            <div id="brand-filters" class="platform-list"
+                title="Toggle brands on/off. Shift+Click to isolate a single brand.">
+                <!-- Populated via JS -->
+            </div>
+        </div>
+
+        <!-- View Mode Toggle -->
+        <div class="control-section">
+            <div class="toggle-tabs" id="view-mode-tabs">
+                <button class="tab-btn active" data-mode="heatmap">Heatmap</button>
+                <button class="tab-btn" data-mode="polygons">Polygons</button>
+            </div>
+        </div>
+
+        <!-- Quick Area Navigation (floating on map) -->
+        <div id="area-pills-container" class="area-pills-container hidden">
+            <!-- Populated via JS based on selected city -->
+        </div>
+
+        <!-- Info Section -->
+        <div class="info-section">
+            <h3>What is it?</h3>
+            <p>A spatial visualization of dark store coverage metrics using 10-minute isochrones.</p>
+        </div>
+
+        <!-- Advanced Controls (Collapsible) -->
+        <details class="advanced-section">
+            <summary>Advanced Options</summary>
+            <div class="advanced-content">
+                <label class="toggle-row">
+                    <input type="checkbox" id="intensity-toggle">
+                    <span>Local Rival Count</span>
+                </label>
+
+                <label class="toggle-row">
+                    <input type="checkbox" id="overlap-toggle">
+                    <span>Overlap Highlight</span>
+                </label>
+
+                <div class="research-mode-section">
+                    <label class="toggle-row research-toggle">
+                        <input type="checkbox" id="research-mode-toggle">
+                        <span>🧪 Research Mode</span>
+                    </label>
+
+                    <div id="research-controls" class="research-controls hidden">
+                        <p class="disclaimer">⚠️ Insights are geometry-based simulations, not financial advice.</p>
+
+                        <label class="toggle-row">
+                            <input type="checkbox" id="gap-toggle">
+                            <span>Gap Analysis</span>
+                        </label>
+
+                        <label class="toggle-row">
+                            <input type="checkbox" id="density-toggle">
+                            <span>Overlap Density</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </details>
+
+        <!-- Tools -->
+        <div class="tools-section">
+            <button id="measure-btn" class="tool-btn" title="Click two points on the map to measure distance">
+                <span class="tool-icon">📏</span> Measure
+            </button>
+            <button id="find-nearest-btn" class="tool-btn" title="Find closest store to map center">
+                <span class="tool-icon">📍</span> Nearest
+            </button>
+        </div>
+
+        <!-- Stats -->
+        <div id="stats-panel" class="stats-panel">
+            <div class="stat-item">
+                <span class="stat-number" id="total-count">0</span>
+                <span class="stat-text">stores</span>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="sidebar-footer">
+            <a href="guide.html" class="footer-help-link">📖 How to use this site</a>
+            <p class="footer-credit">Made with ❤️ by <a href="https://x.com/__Sithlord__" target="_blank"
+                    rel="noopener">@Indocurry</a></p>
+        </div>
+    </div>
+
+    <!-- Floating Area Pills on Map -->
+    <div id="area-pills" class="floating-area-pills">
+        <!-- Populated via JS based on selected city -->
+    </div>
+
+    <button id="menu-btn" aria-label="Open Menu">☰</button>
+
+    <div id="map"></div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster.js"></script>
+    <script src="https://unpkg.com/@turf/turf@6/turf.min.js"></script>
+    <!-- Leaflet.heat for heatmap visualization -->
+    <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+
+    <!-- App Config (API Keys - gitignored) -->
+    <script src="config.js"></script>
+    <!-- App Logic -->
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Dark store Zepto, Blinkit, Instamart</name>
+    <description><![CDATA[New - Blinkit Pune, Bangalore, Mumbai and Delhi added. <br>You can see dark stores across major city.]]></description>
+    <NetworkLink>
+      <name>Dark store Zepto, Blinkit, Instamart</name>
+      <Link>
+        <href>https://www.google.com/maps/d/kml?mid=1pD-SizQchBOzukqFRhRHJ_oOwG2fS_g</href>
+      </Link>
+    </NetworkLink>
+  </Document>
+</kml>
